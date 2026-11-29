@@ -1,15 +1,13 @@
 {
-    "current_day": "2026-11-28",
-    "status": "pending",
-    "posted_formats": [
-        "1"
-    ],
+    "current_day": "2026-11-29",
+    "status": "running",
+    "posted_formats": [],
     "exhausted_formats": [],
     "mode": "fresh",
-    "started_at": "2026-11-28T06:41:14.432859+00:00",
-    "posted_at": "2026-11-28T06:02:13.158313+00:00",
-    "last_updated": "2026-11-28T06:41:16.106351+00:00",
+    "started_at": "2026-11-29T06:01:09.205501+00:00",
+    "posted_at": null,
+    "last_updated": "2026-11-29T06:01:09.205503+00:00",
     "active_render": false,
-    "last_error": "Pipeline completed but no format was uploaded.",
+    "last_error": null,
     "retry_counts": {}
 }
