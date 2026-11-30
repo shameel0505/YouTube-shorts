@@ -1,13 +1,15 @@
 {
     "current_day": "2026-11-30",
-    "status": "running",
-    "posted_formats": [],
+    "status": "pending",
+    "posted_formats": [
+        "1"
+    ],
     "exhausted_formats": [],
     "mode": "fresh",
     "started_at": "2026-11-30T06:01:04.868269+00:00",
-    "posted_at": null,
-    "last_updated": "2026-11-30T06:01:04.868616+00:00",
-    "active_render": true,
+    "posted_at": "2026-11-30T06:02:12.425114+00:00",
+    "last_updated": "2026-11-30T06:02:12.425125+00:00",
+    "active_render": false,
     "last_error": null,
     "retry_counts": {}
 }
