@@ -2398,5 +2398,17 @@
         "views": 0,
         "likes": 0,
         "comments": 0
+    },
+    {
+        "video_id": "B8YeUd08SSI",
+        "format": 1,
+        "topic": "People with natural red hair possess a unique mutation in the MC1R gene that makes them significantly more resistant to local anesthesia and pain medication. Because of this biological quirk, redheads routinely require up to 20% more anesthesia during surgical procedures to prevent waking up mid-operation.",
+        "hook": "Hacker News",
+        "upload_time": "2026-12-01T06:22:06.984656+00:00",
+        "check_time": "2026-12-02T06:22:06.984656+00:00",
+        "metrics_retrieved": false,
+        "views": 0,
+        "likes": 0,
+        "comments": 0
     }
 ]
