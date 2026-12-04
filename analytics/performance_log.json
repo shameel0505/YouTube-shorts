@@ -2434,5 +2434,17 @@
         "views": 0,
         "likes": 0,
         "comments": 0
+    },
+    {
+        "video_id": "Jaxgx4omMY0",
+        "format": 1,
+        "topic": "There is a rare genetic condition called Fibrodysplasia Ossificans Progressiva (FOP) where the body's repair mechanism mistakenly replaces damaged muscle, tendons, and tissue with solid bone, slowly encasing a living person in a rigid second skeleton.",
+        "hook": "Medical Literature / Wikipedia",
+        "upload_time": "2026-12-04T06:22:00.617315+00:00",
+        "check_time": "2026-12-05T06:22:00.617315+00:00",
+        "metrics_retrieved": false,
+        "views": 0,
+        "likes": 0,
+        "comments": 0
     }
 ]
