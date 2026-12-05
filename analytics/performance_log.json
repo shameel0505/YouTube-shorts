@@ -2446,5 +2446,17 @@
         "views": 0,
         "likes": 0,
         "comments": 0
+    },
+    {
+        "video_id": "iGGoEHb8zW8",
+        "format": 1,
+        "topic": "Scientists have built 'Xenobots'\u2014the world's first living, synthetic organisms constructed entirely from frog stem cells\u2014that can self-heal, navigate environments, and spontaneously self-replicate by gathering loose cells to assemble offspring.",
+        "hook": "Proceedings of the National Academy of Sciences",
+        "upload_time": "2026-12-05T06:41:38.144252+00:00",
+        "check_time": "2026-12-06T06:41:38.144252+00:00",
+        "metrics_retrieved": false,
+        "views": 0,
+        "likes": 0,
+        "comments": 0
     }
 ]
