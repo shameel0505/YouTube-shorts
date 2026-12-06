@@ -1,14 +1,12 @@
 {
-    "current_day": "2026-12-05",
-    "status": "pending",
-    "posted_formats": [
-        "1"
-    ],
+    "current_day": "2026-12-06",
+    "status": "running",
+    "posted_formats": [],
     "exhausted_formats": [],
     "mode": "fresh",
-    "started_at": "2026-12-05T06:01:07.028057+00:00",
-    "posted_at": "2026-12-05T06:41:41.952993+00:00",
-    "last_updated": "2026-12-05T06:41:41.953005+00:00",
+    "started_at": "2026-12-06T06:01:03.899894+00:00",
+    "posted_at": null,
+    "last_updated": "2026-12-06T06:01:03.899896+00:00",
     "active_render": false,
     "last_error": null,
     "retry_counts": {}
