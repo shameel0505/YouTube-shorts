@@ -2458,5 +2458,17 @@
         "views": 0,
         "likes": 0,
         "comments": 0
+    },
+    {
+        "video_id": "9s4eQy8sEb8",
+        "format": 1,
+        "topic": "A Scottish woman named Joy Milne made medical history when she realized she could literally smell Parkinson's disease on her husband years before his official diagnosis. When researchers tested her with 12 t-shirts\u2014six from Parkinson's patients and six controls\u2014she got 11 right, only missing one because that 'healthy' control subject went on to be diagnosed with Parkinson's eight months later.",
+        "hook": "Medical History",
+        "upload_time": "2026-12-06T06:21:56.916388+00:00",
+        "check_time": "2026-12-07T06:21:56.916388+00:00",
+        "metrics_retrieved": false,
+        "views": 0,
+        "likes": 0,
+        "comments": 0
     }
 ]
