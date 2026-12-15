@@ -115,8 +115,11 @@ async def _generate_and_download(script_data: dict, fmt: int, resume: bool, batc
                 if fmt == 1:
                     topic = script_data.get("chosen_topic", "Science and facts")
                     instructions = (
-                        f"Act as a highly creative video editor. For this video, invent a unique, cinematic, and engaging visual style and pacing that perfectly matches the subject matter: {topic}. "
-                        f"Optimize the layout for vertical 9:16 mobile screens (Shorts/Reels) and ensure the visuals and subtitles are dynamic to retain attention, experimenting freely with mood and artistic direction."
+                        f"Make a vertical 9:16 Short about: {topic}. Keep it UNDER 50 SECONDS. "
+                        f"Narrate the uploaded script as written and in order: start with its first sentence immediately, with no intro, greeting or title card, "
+                        f"and end on its last line. Do not add a summary or outro. "
+                        f"Visual style: rich hand-painted graphic-novel illustration with confident ink lines, dramatic warm-and-cool lighting and expressive faces, "
+                        f"one consistent style for the whole video. Change the image every 2-3 seconds to follow the story. Large, bold, easy-to-read subtitles."
                     )
                 elif fmt == 2:
                     instructions = (

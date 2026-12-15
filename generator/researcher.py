@@ -257,8 +257,13 @@ HACKER NEWS / TECH BUZZ:
 WIKIPEDIA CONTEXT:
 {wiki_str}
 
+WHAT WORKS ON THIS CHANNEL: our best Shorts were each about ONE real, specific event with a named person or place,
+a date, and a concrete object or number (e.g. "The 14-Inch Hole That Swallowed a Lake", "How Duct Tape and a Sock
+Saved Apollo 13", "The Lost Worst Day in Human History"). General explainers and broad science concepts did poorly.
+Prefer true stories that can be told in 45 seconds with a twist.
+
 Your task:
-1. Pick the 5 MOST mind-blowing, counterintuitive topics likely to produce awe or shock.
+1. Pick the 5 MOST gripping topics of that kind: single, specific, true events likely to produce awe or shock.
 2. Return them ranked from 1 to 5, where 1 is the most viral.
 
 Respond ONLY in valid JSON with no markdown:

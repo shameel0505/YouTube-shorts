@@ -94,63 +94,57 @@ def _call_gemini_for_script(prompt: str, required_keys: list, retries: int = 3) 
 
 # ── FORMAT 1: Mind-Blowing Facts ─────────────────────────────────────────────
 
-_F1_PROMPT = """You are a professional educational content developer and science/history writer. 
-Your goal is to write a highly detailed, comprehensive article about the researched fact topic below.
-
-This article will be uploaded to Google's NotebookLM to generate a video/audio overview, so it must be professional, informative, and packed with fascinating details, historical contexts, scientific mechanisms, and surprising implications.
+_F1_PROMPT = """You write the script for a vertical YouTube Short (and Instagram Reel) that must hold viewers to the end.
+Google NotebookLM will turn this text into the narrated video, so write ONLY the words that should be spoken, in order.
 
 Niche: {niche}
 RESEARCHED TOPIC: {research_topic}
 Key facts: {key_facts}
-Hook angle: {hook_angle}
+Where the topic was found (for your reference only, never mention it): {hook_angle}
 {avoid_clause}
 
+WHAT WORKS ON THIS CHANNEL (our best Shorts were watched 72-88%):
+- ONE real, specific event: a named person or place, a date, and a concrete object or number
+  (e.g. "The 14-Inch Hole That Swallowed a Lake", "How Duct Tape and a Sock Saved Apollo 13").
+- A clear mini-story with a twist, not a lecture. Recent essay-style Shorts were watched only 17-42%.
+
 ══ WRITING RULES (CRITICAL) ══
-1. LENGTH: Write a comprehensive, fully developed educational essay between 300 and 500 words. Do not write a short voiceover script.
-2. DETAILS: Unpack the complexity. Explain the "why" and "how". Use specific figures, scientific terms, historical names, and concrete evidence.
-3. STRUCTURE:
-   - Catchy Hook Introduction: You MUST open using one of these styles (pick the one that fits best): 
-     * "Uncomfortable Truth": State a fact that ruins a common misconception.
-     * "Declassified": Present the fact as a closely guarded secret.
-     * "Mandela Effect": Address a false memory everyone holds.
-     * "Glitch in Physics": Present a phenomenon that wildly violates the laws of common sense before explaining it.
-     * "Forbidden Knowledge": Warn the viewer that once they learn this fact, they can never un-see it.
-     * "Historical Lie": Aggressively attack a famous historical event or figure that everyone learns in school.
-     * "Mind-bending Paradox": State something that seems logically impossible but is entirely true.
-     * "Hidden Secret of Everyday Life": Reveal an astonishing fact about something they do or see every single day.
-     * "Futuristic Breakthrough": Present the fact as something that sounds like sci-fi but is real today.
-   - Deep Dive Explanation: Provide context, background, and the underlying mechanisms/history.
-   - Escalation/Payoff: Reveal additional layers of complexity, current research, or fascinating implications.
-4. TONE: Professional, authoritative, engaging, and mind-expanding.
+1. LENGTH: 110 to 140 words in total (about 40-50 seconds spoken). Never more than 150.
+2. FIRST SENTENCE = THE HOOK: the single most surprising concrete fact, under 12 words, spoken immediately.
+   No greeting, no "Did you know", no "In this video", no setup before it.
+3. THEN tell it in order: who, where, when; what went wrong or what was strange; the turning point.
+   Every sentence adds new information. Raise the stakes every 2-3 sentences.
+4. TWIST: near the end, reveal the detail that changes how the viewer sees the story.
+5. LAST LINE: a short line that leads straight back into the first sentence, so the video loops naturally.
+6. Only true, verifiable facts. If a number is uncertain, say "about". Never invent quotes, names, odds or statistics:
+   use numbers only from the topic and key facts above, or ones you are certain of. Never mention Wikipedia, Reddit or any source.
+7. Plain spoken English. Short sentences. Contractions are fine. No em-dashes, parentheses, markdown or emojis in the script.
 
 ══ OUTPUT FORMAT ══
 Respond ONLY with a strict JSON object (no markdown):
 {{
   "format": "facts",
-  "topic": "3-5 word internal label",
-  "title": "Curiosity-gap title (under 60 chars)",
-  "description": "Write a highly professional, concise, and engaging social media caption that accurately summarizes the core topic of the video. Use a maximum of 1-2 relevant emojis. Do NOT over-use emojis. End with a strong Call to Action (CTA) question.",
-  "hashtags": ["#shorts", "#facts", "6 more tags"],
-  "script": "The complete, detailed 300-500 word educational article.",
-  "pexels_keyword": "A highly descriptive visual B-roll prompt (e.g., 'Retro science laboratory, glowing chemical reactions, vintage 35mm film')",
-  "hook_preview": "A 1-sentence hook preview."
+  "topic": "3-5 word internal label naming the specific event",
+  "title": "Under 60 chars. Name the concrete object, number or person, e.g. 'The Man Who Survived Two Atomic Bombs'. Only promise what the video pays off.",
+  "description": "2-3 plain sentences summarising the true story, then one question for the comments. At most 1 emoji.",
+  "hashtags": ["#shorts", "#history", "6 more specific tags"],
+  "script": "The 110-140 word spoken script.",
+  "pexels_keyword": "One concrete visual description of the key scene (place, era, object)",
+  "hook_preview": "The first sentence of the script."
 }}"""
 
 _F1_PROMPT_NO_RESEARCH = """You are a professional educational content developer and science/history writer.
-Your goal is to write a highly detailed, comprehensive article about a mind-blowing topic in this niche.
-
-This article will be uploaded to Google's NotebookLM to generate a video/audio overview, so it must be professional, informative, and packed with fascinating details, scientific mechanisms, and surprising implications.
+Pick ONE real, specific, little-known event in this niche (a named person or place, a date, a concrete object or number) and write the script for a vertical YouTube Short about it.
+Google NotebookLM will turn this text into the narrated video, so write ONLY the words that should be spoken.
 
 Niche: {niche}
 
 ══ WRITING RULES (CRITICAL) ══
-1. LENGTH: Write a comprehensive, fully developed educational essay between 300 and 500 words.
-2. DETAILS: Unpack the complexity. Explain the "why" and "how". Use specific figures and evidence.
-3. STRUCTURE: 
-   - Catchy Hook Introduction: You MUST open using one of these styles (pick the one that fits best): "Uncomfortable Truth", "Declassified", "Mandela Effect", "Glitch in Physics", "Forbidden Knowledge", "Historical Lie", "Mind-bending Paradox", "Hidden Secret of Everyday Life", or "Futuristic Breakthrough".
-   - Deep Dive Explanation: Provide context and mechanisms.
-   - Escalation/Payoff: Reveal additional layers of complexity.
-4. TONE: Professional, authoritative, and mind-expanding.
+1. LENGTH: 110 to 140 words (about 40-50 seconds spoken). Never more than 150.
+2. FIRST SENTENCE = THE HOOK: the most surprising concrete fact, under 12 words. No greeting or setup.
+3. Tell it in order as a mini-story with a twist near the end. Every sentence adds new information.
+4. LAST LINE leads back into the first sentence so the video loops.
+5. Only true, verifiable facts. Plain spoken English, no em-dashes, parentheses or markdown.
 
 ══ OUTPUT FORMAT ══
 Respond ONLY with a strict JSON object (no markdown):
@@ -160,8 +154,8 @@ Respond ONLY with a strict JSON object (no markdown):
   "title": "Curiosity-gap title (under 60 chars)",
   "description": "Write a highly professional, concise, and engaging social media caption that accurately summarizes the core topic of the video. Use a maximum of 1-2 relevant emojis. Do NOT over-use emojis. End with a strong Call to Action (CTA) question.",
   "hashtags": ["#shorts", "#facts", "6 more tags"],
-  "script": "The complete, detailed 300-500 word educational article.",
-  "pexels_keyword": "A highly descriptive visual B-roll prompt",
+  "script": "The 110-140 word spoken script.",
+  "pexels_keyword": "One concrete visual description of the key scene",
   "hook_preview": "A 1-sentence hook preview."
 }}"""
 
@@ -198,7 +192,15 @@ def generate_script(niche: str = None, research: dict = None, retries: int = 3) 
     if research and research.get("pexels_keyword") and len(data.get("pexels_keyword", "")) < 3:
         data["pexels_keyword"] = research["pexels_keyword"]
     
-    print(f"✅ [FORMAT 1] Comprehensive Article: '{data['title']}'")
+    n = len(data["script"].split())
+    if n > 170:  # the model sometimes ignores the limit: ask once for a tighter version
+        print(f"⚠️ [FORMAT 1] Script is {n} words (target 110-140); asking for a shorter version...")
+        short = _call_gemini_for_script(
+            prompt + f"\n\nYour last script was {n} words. Rewrite it to 110-140 words, keeping the hook first and the loop line last.",
+            ["topic", "title", "description", "hashtags", "script", "pexels_keyword"], retries)
+        if short and len(short.get("script", "").split()) < n:
+            data = short
+    print(f"✅ [FORMAT 1] Short script ({len(data['script'].split())} words): '{data['title']}'")
     return data
 
 

@@ -84,7 +84,7 @@ def is_topic_used(topic: str, fmt: int) -> bool:
             with open(perf_log_file, "r") as f:
                 perf_data = json.load(f)
                 for entry in perf_data:
-                    past_title = entry.get("title", "")
+                    past_title = entry.get("title") or entry.get("topic", "")  # tracker saves the key "topic"
                     if _is_similar(topic, past_title):
                         print(f"🚫 [Deduplication] Topic rejected! Shares keywords with published video: '{past_title}'")
                         return True

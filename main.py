@@ -242,7 +242,12 @@ def run_format1(upload: bool = True, niche: str = None, attempt: int = 1, manual
                         from telegram.approver import wait_for_topic_approval
                         topic = wait_for_topic_approval(research_list)
                     else:
-                        topic = research_list[0] if isinstance(research_list, list) else research_list
+                        if isinstance(research_list, list):
+                            from memory.content_log import is_topic_used
+                            fresh = [t for t in research_list if not is_topic_used(t.get("text", ""), 1)]
+                            topic = (fresh or research_list)[0]  # best-ranked topic not covered before
+                        else:
+                            topic = research_list
                         
                     log(f"   Topic: {topic.get('text')}", fmt)
                     log(f"   {quota_tracker.status()}", fmt)
